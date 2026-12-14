@@ -18,10 +18,12 @@
 
 - Svaki deo pretvoriću u vektor i čuvati u posebnoj kolekciji. Za RAG su delovi teksta jedine stavke koje se pretražuju: autori, časopisi, pojmovi i zapisi radova sa apstraktom tu nisu potrebni. Uz svaki deo čuvaću samo odakle je (naslov rada i strana), da bi odgovor mogao da navede izvor.
 - Za RAG pretragu: upit se pretvara u vektor, nalaze se najbliži delovi teksta iz svih radova, a jezički model na osnovu njih daje odgovor uz navođenje radova i strana.
+- Delove oba načina embedovaću posebno, pa na istim pitanjima uporediti koji način daje bolje odgovore.
 
 ## Opcije za čuvanje
 
 - Chroma: posebna vektorska baza. Prednost: gotova brza pretraga. Mana: nova zavisnost i druga baza.
+- Izabrano: tekst delova čuvam u tabeli chunk u postojećoj SQLite bazi, a njihove vektore ću čuvati u Chromi.
 
 ## Opcije za chunk-ovanje
 
@@ -29,3 +31,4 @@
 - Po pasusima do granice veličine: Prednost: prirodne granice, ujednačena dužina. Mana: pasusi iz PDF-a nisu uvek tačni.
 - Po odeljcima: Prednost: smisleni delovi. Mana: različite dužine, naslove je teško prepoznati.
 - Semantičko: Prednost: tematski najčistije. Mana: skupo, embedding za svaku rečenicu.
+- Izabrano: fiksna veličina, ali bez lomljenja rečenica, i po pasusima do granice veličine. Oba sa granicom od oko 4000 znakova i preklapanjem od 2 rečenice. Po odeljcima nisam radio jer se naslovi odeljaka iz PDF-a ne prepoznaju pouzdano, a semantičko jer traži previše embedding poziva.
