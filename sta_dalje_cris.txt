@@ -1,0 +1,3 @@
+-pronalaztenje radova
+-kako se cuvaju
+-kako se chunkuju
